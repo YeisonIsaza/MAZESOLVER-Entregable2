@@ -7,10 +7,10 @@ from algoritmos.utilidades import imprimir_laberinto
 
 
 def distancia_manhattan(x1: int, y1: int, x2: int, y2: int) -> int:
-    """Implementacion de la heuristica definida en el Entregable 1."""
+    """Implementacion de la heuristica"""
     return abs(x1 - x2) + abs(y1 - y2)
 
-
+    #Filtra los nodos vecinos para saber cuales son paredes y cuales son posibles caminos
 def obtener_vecinos(laberinto: list, x: int, y: int) -> list:
     """Retorna las coordenadas adyacentes que no son paredes."""
     filas, columnas = len(laberinto), len(laberinto[0])
@@ -22,7 +22,7 @@ def obtener_vecinos(laberinto: list, x: int, y: int) -> list:
                 vecinos.append((nx, ny))
     return vecinos
 
-
+    #Construye la ruta dependiendo del metodo seleccionado
 def reconstruir_ruta(padres: dict, fin: tuple, laberinto: list) -> list:
     """Genera la lista de pasos final y marca la matriz con el estado 3 (Ruta)."""
     ruta = []
@@ -37,14 +37,14 @@ def reconstruir_ruta(padres: dict, fin: tuple, laberinto: list) -> list:
     ruta.reverse()
     return ruta
 
-
+    #Metodo para ejecutar el modo en vivo de paso por paso
 def ejecutar_modo_tortuga(laberinto):
-    """[NUEVO] Limpia la consola y muestra el estado actual para hacer una demo visual."""
+    """Limpia la consola y muestra el estado actual para hacer una demo visual"""
     os.system('cls' if os.name == 'nt' else 'clear')
     imprimir_laberinto(laberinto)
     time.sleep(0.03)  # Ajusta este valor si quieres que la animacion sea mas rapida o lenta
 
-
+    #Metodo para resolver en metodo A* Heuristica
 def resolver_a_star(laberinto_original: list, inicio: tuple, fin: tuple, modo_visual: bool = False) -> tuple:
     """Algoritmo A* con trazabilidad y Modo Visual opcional."""
     laberinto = copy.deepcopy(laberinto_original)
@@ -91,7 +91,7 @@ def resolver_a_star(laberinto_original: list, inicio: tuple, fin: tuple, modo_vi
     tiempo = time.perf_counter() - inicio_tiempo
     return laberinto, ruta, nodos_explorados, tiempo
 
-
+    #Metodo para resolver el laberinto utilizando BFS
 def resolver_bfs(laberinto_original: list, inicio: tuple, fin: tuple, modo_visual: bool = False) -> tuple:
     laberinto = copy.deepcopy(laberinto_original)
     inicio_tiempo = time.perf_counter()
@@ -112,7 +112,7 @@ def resolver_bfs(laberinto_original: list, inicio: tuple, fin: tuple, modo_visua
     ruta = reconstruir_ruta(padres, fin, laberinto) if fin in padres else []
     return laberinto, ruta, nodos_explorados, time.perf_counter() - inicio_tiempo
 
-
+    # Metodo para resolver el laberinto utilizando DFS
 def resolver_dfs(laberinto_original: list, inicio: tuple, fin: tuple, modo_visual: bool = False) -> tuple:
     laberinto = copy.deepcopy(laberinto_original)
     inicio_tiempo = time.perf_counter()

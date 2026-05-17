@@ -20,11 +20,13 @@ def imprimir_laberinto(laberinto: list):
         print(linea)
 
 
+    #Metodo para exportar el laberinto a un txt
 def exportar_laberinto_txt(laberinto: list, nombre_archivo: str):
     """Exporta el laberinto actual a un archivo de texto."""
     if not nombre_archivo.endswith(".txt"):
         nombre_archivo += ".txt"
 
+    #ruta a la que se va a exportar
     directorio = os.path.join(os.getcwd(), "exportaciones")
     if not os.path.exists(directorio):
         os.makedirs(directorio)
@@ -44,14 +46,15 @@ def exportar_laberinto_txt(laberinto: list, nombre_archivo: str):
                 else:
                     linea += " "
             archivo.write(linea + "\n")
-
+    #imprimir el mensaje de exito si la exportacion salio bien
     print(f"Exportacion exitosa: {ruta_salida}")
 
 
+    #metodo para analizar la complejidad teniendo en cuenta la cantidad de nodos explorables relacionados con la ruta real
 def analizar_complejidad_grafo(laberinto: list) -> float:
     """
-    [NUEVO] Calcula el factor de ramificacion promedio del laberinto.
-    Ayuda a entender tecnicamente que tan 'complejo' es el grafo generado.
+    Calcula el factor de ramificacion promedio del laberinto.
+    Ayuda a entender tecnicamente que tan complejo es el grafo generado
     """
     nodos_camino = 0
     conexiones_totales = 0

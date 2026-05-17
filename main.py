@@ -9,7 +9,7 @@ from algoritmos.utilidades import imprimir_laberinto, exportar_laberinto_txt, an
 
 
 def guardar_benchmark_csv(resultados_lista):
-    """Exporta los datos de rendimiento a CSV (compatible con Excel mediante ';')"""
+    """Exporta los datos de rendimiento a CSV"""
     ruta = "exportaciones/benchmark_resultados.csv"
     cabecera = ["Tamano", "Algoritmo", "Tiempo_s", "Nodos_Explorados", "Longitud_Ruta"]
 
@@ -71,14 +71,14 @@ def generar_graficas_benchmark(resultados, dimensiones):
 
     print("Graficas generadas: 'grafica_tiempos.png' y 'grafica_nodos.png'.")
 
-
+    #metodo para crear el benchmark completo
 def ejecutar_benchmark_completo():
     dimensiones = [10, 30, 50, 80, 100]
     datos_csv = []
 
-    print("\n" + "=" * 55)
+    print("\n" + "-" * 55)
     print(" INICIANDO BENCHMARK GRAFICO Y ANALITICO ")
-    print("=" * 55)
+    print("-" * 55)
 
     for dim in dimensiones:
         lab = generar_laberinto_dfs(dim, dim)
@@ -98,28 +98,33 @@ def ejecutar_benchmark_completo():
     guardar_benchmark_csv(datos_csv)
     generar_graficas_benchmark(datos_csv, dimensiones)
 
-
+    #Metodo principal, donde se llama al resto de metodos y se muestra el menu de opciones
 def main():
     laberinto_actual = None
+
+    #Despliega el menu de opciones
     while True:
-        print("\n" + "=" * 45)
-        print("          MAZESOLVER PRO - ENTREGABLE 2")
-        print("=" * 45)
+        print("\n" + "-" * 45)
+        print("               MAZESOLVER PRO")
+        print("-" * 45)
         print("1. Generar y Validar Laberinto")
         print("2. Resolver Laberinto Generado")
         print("3. Ejecutar Benchmarks (Generar CSV y Graficas)")
         print("4. Exportar Laberinto Actual a TXT")
         print("5. Salir")
-        print("=" * 45)
+        print("-" * 45)
 
         op = input("\nSeleccione una accion: ")
 
+
+        #Se hacen los casos depende de la opcion seleccionada
         if op == '1':
             try:
                 f = int(input("Filas: "))
                 c = int(input("Columnas: "))
 
-                # [NUEVA FUNCIONALIDAD] Preguntar por Semilla
+                #Preguntar por Semilla
+
                 sem_str = input(
                     "Ingrese una semilla numerica para reproducibilidad (O presione Enter para aleatorio): ")
                 semilla = int(sem_str) if sem_str.strip() else None
@@ -131,16 +136,17 @@ def main():
                 es_conexo = validar_conectividad(laberinto_actual)
                 print(f"\nEstado de conectividad: {'OPERACIONAL (MST Valido)' if es_conexo else 'ERROR (Islas)'}")
 
-                # [NUEVA FUNCIONALIDAD] Mostrar factor de ramificacion
+                #Mostrar factor de ramificacion
                 complejidad = analizar_complejidad_grafo(laberinto_actual)
                 print(f"Factor de Ramificacion Promedio: {complejidad:.2f} rutas/nodo")
 
+
             except ValueError:
-                print("Error: Debe ingresar datos validos.")
+                print("Debe ingresar datos validos")
 
         elif op == '2':
             if not laberinto_actual:
-                print("Error: Primero debe generar un laberinto (Opcion 1).")
+                print("Primero debe generar un laberinto")
                 continue
 
             print("\nSeleccione el algoritmo de resolucion:")
@@ -149,10 +155,10 @@ def main():
             print("3. A* (Heurística Manhattan + Trazabilidad)")
             alg = input("Seleccion: ")
 
-            # [NUEVA FUNCIONALIDAD] Preguntar por Modo Tortuga
-            animar = input("¿Activar 'Modo Tortuga' para ver busqueda en vivo? (s/n): ").strip().lower() == 's'
+            #Preguntar por Modo Tortuga
+            animar = input("¿Activar Modo Tortuga para ver busqueda en tiempo real? (s/n): ").strip().lower() == 's'
             if animar and len(laberinto_actual) > 40:
-                print("Advertencia: El modo visual en matrices grandes toma bastante tiempo...")
+                print("El modo visual en matrices grandes toma bastante tiempo")
 
             inicio, fin = (1, 0), (len(laberinto_actual) - 2, len(laberinto_actual[0]) - 1)
 
@@ -168,7 +174,7 @@ def main():
                 lab_res, ruta, nodos, t = resolver_a_star(laberinto_actual, inicio, fin, modo_visual=animar)
                 if animar: imprimir_laberinto(lab_res)
                 print(f"\n[A*] Resuelto en {t:.5f}s | Nodos explorados: {nodos} | Longitud ruta: {len(ruta)}")
-                print("-> Revise 'exportaciones/traza_ejecucion.txt' para ver historial de exploracion.")
+                print("Revise 'exportaciones/traza_ejecucion.txt' para ver historial de exploracion")
             else:
                 print("Opcion invalida.")
 

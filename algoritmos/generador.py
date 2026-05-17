@@ -4,7 +4,7 @@ import random
 def generar_laberinto_dfs(filas: int, columnas: int, semilla: int = None) -> list:
     """
     Genera un laberinto utilizando DFS (Recursive Backtracking) iterativo.
-    [NUEVO] Se añade la opcion de 'semilla' para reproducibilidad de experimentos.
+    Se añade la opcion de 'semilla'.
     """
     # Si el usuario provee una semilla, inicializamos el motor aleatorio con ella
     if semilla is not None:
